@@ -4,11 +4,22 @@ return {
   config = function()
     local nvimtree = require("nvim-tree")
 
-    -- recommended settings from nvim-tree documentation
-    vim.g.loaded_netrw = 1
-    vim.g.loaded_netrwPlugin = 1
+    -- netrw is disabled early in core/options.lua
+
+    -- Keep nvim-tree defaults, but free <C-k> for vim-tmux-navigator (move up)
+    -- and relocate nvim-tree's "Info" popup to <leader>i.
+    local function on_attach(bufnr)
+      local api = require("nvim-tree.api")
+      api.config.mappings.default_on_attach(bufnr)
+      vim.keymap.del("n", "<C-k>", { buffer = bufnr })
+      vim.keymap.set("n", "<C-k>", "<cmd>TmuxNavigateUp<CR>",
+        { buffer = bufnr, silent = true, desc = "Tmux navigate up" })
+      vim.keymap.set("n", "<leader>i", api.node.show_info_popup,
+        { buffer = bufnr, silent = true, desc = "nvim-tree: Info" })
+    end
 
     nvimtree.setup({
+      on_attach = on_attach,
       view = {
         width = 30,
         relativenumber = true,

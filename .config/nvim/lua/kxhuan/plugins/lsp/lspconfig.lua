@@ -6,11 +6,10 @@ return {
   "neovim/nvim-lspconfig",
   event = { "BufReadPre", "BufNewFile" },
   dependencies = {
-    "hrsh7th/cmp-nvim-lsp",
+    "saghen/blink.cmp",
   },
   config = function()
-    local cmp_nvim_lsp = require("cmp_nvim_lsp")
-    local capabilities = cmp_nvim_lsp.default_capabilities()
+    local capabilities = require("blink.cmp").get_lsp_capabilities()
 
     -- Servers that only need capabilities (no custom settings)
     local default_servers = {
@@ -22,17 +21,14 @@ return {
       vim.lsp.config(server, { capabilities = capabilities })
     end
 
-    -- Lua needs custom settings for neovim development
+    -- Lua needs custom settings for neovim development.
+    -- Workspace library is supplied on demand by lazydev.nvim (see lazydev.lua).
     vim.lsp.config("lua_ls", {
       capabilities = capabilities,
       settings = {
         Lua = {
           diagnostics = {
             globals = { "vim" },
-          },
-          workspace = {
-            library = vim.api.nvim_get_runtime_file("", true),
-            checkThirdParty = false,
           },
           telemetry = { enable = false },
         },

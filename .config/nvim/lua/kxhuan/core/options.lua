@@ -5,6 +5,10 @@ else
   vim.g.python3_host_prog = vim.fn.exepath('python3')
 end
 
+-- disable netrw early (before it loads) so nvim-tree can claim directory buffers
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+
 local opt = vim.opt
 
 -- relative number

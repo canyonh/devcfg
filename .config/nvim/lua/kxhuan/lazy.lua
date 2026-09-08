@@ -13,10 +13,21 @@ vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup( { { import = "kxhuan.plugins" }, { import = "kxhuan.plugins.lsp"} }, {
   checker = {
-    enabled = true,
-    notify = false,
+    enabled = false,
   },
   change_detection = {
     notify = false
+  },
+  performance = {
+    rtp = {
+      disabled_plugins = {
+        "gzip",
+        "tarPlugin",
+        "zipPlugin",
+        "tohtml",
+        "tutor",
+        "netrwPlugin",
+      },
+    },
   },
 })
