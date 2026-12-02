@@ -47,9 +47,9 @@ opt.splitbelow = true
 -- faster response (gitsigns, diagnostics, CursorHold)
 opt.updatetime = 250
 
--- better diffs: histogram algorithm + line-level matching
-opt.diffopt:remove("linematch:40")
-opt.diffopt:append({ "algorithm:histogram", "linematch:60", "indent-heuristic" })
+-- better diffs: histogram algorithm + line-level matching (keeps the default linematch:40;
+-- linematch:60 hangs 4-way mergetool diffs on large files)
+opt.diffopt:append({ "algorithm:histogram", "indent-heuristic" })
 
 -- diagnostics (virtual_text + sign icons consolidated here)
 vim.diagnostic.config({
