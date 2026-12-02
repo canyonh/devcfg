@@ -30,6 +30,28 @@ function zsh_add_completion() {
 	if [ "$2" = true ] && compinit "${completion_file:1}"
 }
 
+# Load Xilinx Vitis 2021.1 ON DEMAND (legacy flash / non-nix firmware builds).
+# NOT loaded at startup: Vitis's cmake 3.3.2 needs libidn.so.11 (absent) and
+# prepends itself to PATH, shadowing the system/nix cmake. Prefer the nix
+# `#withVitis` devshell for PMC firmware. Do not run this in a shell you also use
+# for nix builds. After sourcing, we drop Vitis's cmake dir so the good cmake wins.
+function pmc-fw-env() {
+    if [ -n "$_VITIS_LOADED" ]; then
+        echo "Vitis already loaded in this shell." >&2
+        return 0
+    fi
+    local settings=/tools/Xilinx/Vitis/2021.1/settings64.sh
+    if [ ! -f "$settings" ]; then
+        echo "Vitis settings64.sh not found at $settings." >&2
+        return 1
+    fi
+    source "$settings"
+    export PATH=$(printf '%s' "$PATH" | tr ':' '\n' | grep -v '/tools/Xilinx/Vitis/2021.1/tps/lnx64/cmake-3.3.2/bin' | paste -sd:)
+    hash -r
+    export _VITIS_LOADED=1
+    echo "Vitis 2021.1 loaded (cmake kept as $(command -v cmake))." >&2
+}
+
 function mach_java_mode() {
     #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
     export SDKMAN_DIR="$HOME/.sdkman"

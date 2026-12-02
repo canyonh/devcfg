@@ -1,9 +1,9 @@
--- Python provider - respects virtualenv if active
-if vim.env.VIRTUAL_ENV then
-  vim.g.python3_host_prog = vim.env.VIRTUAL_ENV .. '/bin/python3'
-else
-  vim.g.python3_host_prog = vim.fn.exepath('python3')
-end
+-- disable the python3 and node providers - unused (no rplugins), silences checkhealth errors
+vim.g.loaded_python3_provider = 0
+vim.g.loaded_node_provider = 0
+
+-- disable the perl provider - unused (no perl rplugins), silences checkhealth warnings
+vim.g.loaded_perl_provider = 0
 
 -- disable netrw early (before it loads) so nvim-tree can claim directory buffers
 vim.g.loaded_netrw = 1

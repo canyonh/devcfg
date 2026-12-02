@@ -87,6 +87,9 @@ autoload edit-command-line; zle -N edit-command-line
 
 alias vim=nvim
 
+# Claude helper scripts (pdk-local, pdk-local-net, create-pac-vlans.sh, ...)
+export PATH="$HOME/.claude/scripts:$PATH"
+
 # direnv — installs an interactive precmd hook; must stay in .zshrc
 eval "$(direnv hook zsh)"
 
